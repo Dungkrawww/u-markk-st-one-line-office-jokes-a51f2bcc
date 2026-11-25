@@ -18,11 +18,14 @@ JOKE = (
 )
 
 
-def main():
-    assert 1 <= len(JOKE) <= MAX_CHARS, f"joke is {len(JOKE)} chars, must be 1-{MAX_CHARS}"
-    assert JOKE.strip(), "joke must not be only whitespace"
-    assert "\n" not in JOKE, "joke must be a single line"
+def validate_joke(text):
+    assert 1 <= len(text) <= MAX_CHARS, f"joke is {len(text)} chars, must be 1-{MAX_CHARS}"
+    assert text.strip(), "joke must not be only whitespace"
+    assert "\n" not in text, "joke must be a single line"
 
+
+def main():
+    validate_joke(JOKE)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(JOKE)
